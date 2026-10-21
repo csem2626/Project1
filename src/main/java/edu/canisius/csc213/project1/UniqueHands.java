@@ -22,4 +22,11 @@ public class UniqueHands {
 	
 	// TODO: Implement countAttemptsToSeeAllHands()
 	// TODO: Implement calculateTotalUniqueHands()
+	public static long calculateTotalUniqueHands(final int deckSize, final int handSize) {
+		return 0; // stub
+	}
+
+	public static long countAttemptsToSeeAllHands(final int deckSize, final int handSize) {
+		return 0; // stub
+	}
 }
