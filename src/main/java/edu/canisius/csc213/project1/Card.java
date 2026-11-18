@@ -10,4 +10,3 @@ public record Card (Suit suit, Rank rank) {
     public String toString()
     {return rank + " of " + suit;}
 }
-//yesyes

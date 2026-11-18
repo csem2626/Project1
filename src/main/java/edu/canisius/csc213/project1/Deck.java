@@ -1,9 +1,9 @@
 package edu.canisius.csc213.project1;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.NoSuchElementException;
-//Hello
 /**
  * Represents a deck of playing cards with a configurable size.
  */
@@ -23,6 +23,18 @@ public class Deck {
 	public Deck(int size) throws IllegalArgumentException{
 		// TODO: Validate size.
 		// TODO: Initialize the deck with the correct cards.
+		if (size <= 0 || size > 52 || size % 4 != 0){
+			throw new IllegalArgumentException("Deck size needs to be a multiple of 4, between 4 and 52 cards but was " + size);
+		}
+		final Card.Rank[] ranks = Card.Rank.values();
+		final int ranksNeeded = size / 4;
+
+		for (int i = 0; i < ranksNeeded; i++){
+			final Card.Rank rank = ranks[ranks.length-1-i];
+			for(final Card.Suit suit: Card.Suit.values()){
+				cards.add(new Card(suit, rank));
+			}
+		}
 	}
 	
 	/**
@@ -30,6 +42,7 @@ public class Deck {
 	 */
 	public void shuffle() {
 		// TODO: Implement shuffle logic.
+		Collections.shuffle(cards);
 	}
 	
 	/**
@@ -40,7 +53,10 @@ public class Deck {
 	 */
 	public Card draw() throws NoSuchElementException {
 		// TODO: Implement draw logic.
-		return null;
+		if(cards.isEmpty()) {
+			throw new NoSuchElementException("Deck is empty, cannot draw");
+		}
+		return cards.remove(cards.size()-1);
 	}
 	
 	/**
@@ -50,6 +66,6 @@ public class Deck {
 	 */
 	public int size() {
 		// TODO: Implement size method.
-		return 0;
+		return cards.size();
 	}
 }
