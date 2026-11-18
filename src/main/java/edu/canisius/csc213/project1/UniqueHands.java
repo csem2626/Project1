@@ -24,6 +24,7 @@ public class UniqueHands {
 
 		try (PrintWriter csv = new PrintWriter(new FileWriter(CSV_FILE))) {
 			csv.println("Deck Size,Hand Size,Trial,Attempts,Time (s)");
+			csv.flush();
 
 			// TODO: Implement nested loops
 			// Outer loop: Iterates through deck sizes (24, 28)
@@ -47,6 +48,7 @@ public class UniqueHands {
 						// Locale.US makes sure the decimal point is a "." in the CSV.
 						csv.println(String.format(Locale.US, "%d,%d,%d,%d,%.3f",
 								deckSize, handSize, i, attempts, seconds));
+						csv.flush();
 					}
 
 					IO.println("✅ Deck Size: %d | Hand Size: %d | Avg Attempts: %,d | Avg Time: %.3fs"
